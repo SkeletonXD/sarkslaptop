@@ -32,6 +32,12 @@
         url = "github:pialtor/tg-ws-proxy-flake";
         inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    
   };
   outputs = { self,nixpkgs,home-manager,nix-flatpak,impermanence,mac-style-plymouth, tg-ws-proxy, ... }: {
     nixosConfigurations.sarkslaptop = nixpkgs.lib.nixosSystem {
