@@ -68,6 +68,8 @@
     inputs.pinecone-mc.packages."${stdenv.hostPlatform.system}".default nautilus
     inputs.tg-ws-proxy.packages."${stdenv.hostPlatform.system}".default
     inputs.llm-agents.packages."${stdenv.hostPlatform.system}".claude-desktop
+    inputs.llm-agents.packages."${stdenv.hostPlatform.system}".chatgpt
+    
     
     # browser
     (inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default.override {
