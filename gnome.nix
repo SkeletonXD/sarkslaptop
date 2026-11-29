@@ -20,7 +20,7 @@
   };
 
   environment.systemPackages = with pkgs.gnomeExtensions;  [
-    pkgs.gnome-tweaks pkgs.geary
+    pkgs.gnome-tweaks pkgs.geary pkgs.xdg-terminal-exec
     
     appindicator blur-my-shell burn-my-windows emoji-copy
     touchpad-gesture-customization media-controller runcat
