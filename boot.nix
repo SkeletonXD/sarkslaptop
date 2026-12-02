@@ -35,6 +35,8 @@
       availableKernelModules = [ "xhci_pci" "nvme" "uas" "sd_mod" ];      
       kernelModules = [ "xe" ];
     };
+
+    resumeDevice = "/dev/mapper/enc-root";
     
   };
   
