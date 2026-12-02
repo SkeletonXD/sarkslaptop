@@ -27,7 +27,7 @@
 
     kernelPackages = pkgs.linuxPackages_xanmod_latest;
     kernelModules = [ "kvm-intel" "ntsync" ];
-    kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" "resume_offset=20227328" ]; 
+    kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" "resume_offset=20227328" "hibernate.compressor=zstd" ];
 
     initrd = {
       compressor = "zstd";
@@ -39,5 +39,6 @@
     resumeDevice = "/dev/mapper/enc-root";
     
   };
-  
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
+  services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
 }
