@@ -37,6 +37,12 @@
     thermald.enable = true;
     irqbalance.enable = true;
     power-profiles-daemon.enable = true;
+    scx-loader = {
+      enable = true;
+      config = {
+        default_sched = "scx_lavd";
+      };
+    };
 
     pipewire = {
       enable = true;
