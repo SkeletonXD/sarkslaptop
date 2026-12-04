@@ -57,9 +57,10 @@
     taskwarrior3
 
     # GUI
-    kitty obsidian ayugram-desktop onlyoffice-desktopeditors discord mumble audacity
-    inputs.pinecone-mc.packages."${stdenv.hostPlatform.system}".default nautilus
-    inputs.tg-ws-proxy.packages."${stdenv.hostPlatform.system}".default vscode
+    kitty obsidian ayugram-desktop onlyoffice-desktopeditors
+    discord mumble audacity nautilus vscode tux-manager
+    inputs.pinecone-mc.packages."${stdenv.hostPlatform.system}".default 
+    inputs.tg-ws-proxy.packages."${stdenv.hostPlatform.system}".default 
     inputs.llm-agents.packages."${stdenv.hostPlatform.system}".claude-desktop
     inputs.llm-agents.packages."${stdenv.hostPlatform.system}".chatgpt
     
