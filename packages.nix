@@ -51,7 +51,7 @@
   
   environment.systemPackages = with pkgs; [
     # cli
-    helix nixd nil git zellij ffmpeg-headless
+    helix nixd nixfmt git zellij ffmpeg-headless
     wl-clipboard btop antimicrox fastfetch-unwrapped
     aircrack-ng mdk4 macchanger
     taskwarrior3
