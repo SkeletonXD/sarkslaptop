@@ -25,7 +25,7 @@
       themePackages = [ pkgs.mac-style-plymouth ];
     };
 
-    kernelPackages = pkgs.linuxPackages_xanmod_latest;
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-intel" "ntsync" ];
     kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" "resume_offset=20227328" "hibernate.compressor=zstd" ];
 
