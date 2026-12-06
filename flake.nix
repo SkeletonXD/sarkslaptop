@@ -57,7 +57,6 @@
         ./windows.nix
 
         ./gnome.nix ./packages.nix ./sark.nix ./hyprland.nix
-        ./plasma.nix
 
         ./scan-and-print.nix
         
