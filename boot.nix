@@ -27,7 +27,7 @@
 
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-intel" "ntsync" ];
-    kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" "resume_offset=20227328" "hibernate.compressor=zstd" ];
+    kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" "resume_offset=20227328" ]; 
 
     initrd = {
       compressor = "zstd";
@@ -39,6 +39,5 @@
     resumeDevice = "/dev/mapper/enc-root";
     
   };
-  systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
-  services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+  
 }
