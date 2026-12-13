@@ -27,7 +27,7 @@
 
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-intel" "ntsync" ];
-    kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" "resume_offset=20227328" ]; 
+    kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" ]; 
 
     initrd = {
       compressor = "zstd";
