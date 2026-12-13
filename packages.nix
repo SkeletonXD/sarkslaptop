@@ -72,6 +72,6 @@
     })
 
     # JETBRAINSS
-    jetbrains.clion jetbrains.pycharm jetbrains.rust-rover
+    clion pycharm rust-rover
   ];
 }
