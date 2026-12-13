@@ -60,8 +60,7 @@
     kitty obsidian ayugram-desktop onlyoffice-desktopeditors
     discord mumble audacity nautilus vscode tux-manager
     inputs.pinecone-mc.packages."${stdenv.hostPlatform.system}".default 
-    inputs.tg-ws-proxy.packages."${stdenv.hostPlatform.system}".default 
-    inputs.llm-agents.packages."${stdenv.hostPlatform.system}".claude-desktop
+    inputs.tg-ws-proxy.packages."${stdenv.hostPlatform.system}".default
     inputs.llm-agents.packages."${stdenv.hostPlatform.system}".chatgpt
     
     # browser
