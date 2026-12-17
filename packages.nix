@@ -51,16 +51,13 @@
   
   environment.systemPackages = with pkgs; [
     # cli
-    helix nixd nixfmt git zellij ffmpeg-headless
+    helix nixd nixfmt git tmux ffmpeg-full
     wl-clipboard btop antimicrox fastfetch-unwrapped
-    aircrack-ng mdk4 macchanger
-    taskwarrior3
 
     # GUI
     kitty obsidian ayugram-desktop onlyoffice-desktopeditors
     discord mumble audacity nautilus vscode tux-manager
-    inputs.pinecone-mc.packages."${stdenv.hostPlatform.system}".default 
-    inputs.tg-ws-proxy.packages."${stdenv.hostPlatform.system}".default
+    inputs.pinecone-mc.packages."${stdenv.hostPlatform.system}".default
     inputs.llm-agents.packages."${stdenv.hostPlatform.system}".chatgpt
     
     # browser
