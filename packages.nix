@@ -18,9 +18,8 @@
       uninstallUnmanaged = true;
       update.onActivation = true;
       remotes = [
-        {
-          name="flatpark"; location="https://dl.flatpark.org/flatpark.flatpakrepo";
-        }
+        { name= "flathub"; location="https://dl.flathub.org/repo/flathub.flatpakrepo"; }
+        { name="flatpark"; location="https://dl.flatpark.org/flatpark.flatpakrepo"; }
       ];
       packages = [
         "com.usebottles.bottles" "org.vinegarhq.Sober" "com.metrolist.desktop"
