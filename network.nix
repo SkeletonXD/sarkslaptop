@@ -23,6 +23,9 @@
   };
 
   programs.mtr.enable = true;
-  services.netbird.enable = true;
+  services = {
+    netbird.enable = true;
+    sshd.enable = true;
+  };
   environment.systemPackages = [pkgs.netbird-ui];
 }
