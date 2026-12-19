@@ -5,7 +5,14 @@
     udisks2.enable = true;
     displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
+    gnome.gnome-remote-desktop.enable = true;
   };
+
+  systemd.services.gnome-remote-desktop.wantedBy = [
+    "graphical.target"
+  ];
+
+  networking.firewall.allowedTCPPorts = [ 3389 ];
 
   programs = {
     xwayland.enable = true;
