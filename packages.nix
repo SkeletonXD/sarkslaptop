@@ -18,7 +18,7 @@
       uninstallUnmanaged = true;
       update.onActivation = true;
       packages = [
-        "com.usebottles.bottles" "com.vysp3r.ProtonPlus" "org.vinegarhq.Sober"
+        "com.usebottles.bottles" "org.vinegarhq.Sober" "com.metrolist.desktop"
       ];
     };
 
