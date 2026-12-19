@@ -1,4 +1,4 @@
-{...}:
+{pkgs, ...}:
 
 {
   systemd.services.NetworkManager-wait-online.enable = false;
@@ -16,10 +16,13 @@
     ];
     firewall = {
       enable = true;
+      trustedInterfaces = [ "zhurman" "wt0" ];
       allowedTCPPorts = [ 25565 7777 2080 ];
       allowedUDPPorts = [ 51822 47584 2080 ];
     };
   };
 
   programs.mtr.enable = true;
+  services.netbird.enable = true;
+  environment.systemPackages = [pkgs.netbird-ui];
 }
