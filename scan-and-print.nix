@@ -14,5 +14,9 @@
   };
 
   environment.systemPackages = [pkgs.kdePackages.skanpage];
+
+  environment.etc."sane.d/epkowa.conf".text = ''
+    usb 0x04b8 0x012d
+  '';
   
 }
