@@ -12,6 +12,18 @@
     "graphical.target"
   ];
 
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (
+        action.id == "org.gnome.displaymanager.displayfactory.manage-user-displays" &&
+        subject.user == "gnome-remote-desktop" &&
+        subject.system_unit == "gnome-remote-desktop.service"
+      ) {
+        return polkit.Result.YES;
+      }
+    });
+  '';
+
   networking.firewall.allowedTCPPorts = [ 3389 ];
 
   programs = {
