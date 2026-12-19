@@ -22,7 +22,8 @@
         { name="flatpark"; location="https://dl.flatpark.org/flatpark.flatpakrepo"; }
       ];
       packages = [
-        "com.usebottles.bottles" "org.vinegarhq.Sober" "com.metrolist.desktop"
+        "com.usebottles.bottles" "org.vinegarhq.Sober"
+        {appId = "com.metrolist.desktop"; origin = "flatpark";}
       ];
     };
 
