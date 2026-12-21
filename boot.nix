@@ -30,8 +30,6 @@
     kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" ]; 
 
     initrd = {
-      compressor = "zstd";
-      compressorArgs = [ "-19" "-T0" ];
       availableKernelModules = [ "xhci_pci" "nvme" "uas" "sd_mod" ];      
       kernelModules = [ "xe" ];
     };
