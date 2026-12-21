@@ -15,7 +15,6 @@
   home-manager.users.sark = {...}: {    
     programs = {
       helix = {
-        enable = true;
         defaultEditor = true;
         extraConfig = "theme=\"zed_onedark\"";
       };
