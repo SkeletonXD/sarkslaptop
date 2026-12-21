@@ -16,16 +16,22 @@
     ];
     firewall = {
       enable = true;
-      trustedInterfaces = [ "zhurman" "wt0" ];
-      allowedTCPPorts = [ 25565 7777 2080 ];
-      allowedUDPPorts = [ 51822 47584 2080 ];
+      trustedInterfaces = [ "wt0" ];
     };
   };
 
   programs.mtr.enable = true;
   services = {
     netbird.enable = true;
-    sshd.enable = true;
+    openssh = {
+      enable = true;
+      openFirewall = true;
+      settings = {
+        KbdInteractiveAuthentication = false;
+        PasswordAuthentication = false;
+        PermitRootLogin = "no";
+      };
+    };
   };
   environment.systemPackages = [pkgs.netbird-ui];
 }
