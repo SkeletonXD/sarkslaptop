@@ -5,7 +5,9 @@
   environment.persistence."/nix/persistent" = {
     hideMounts = true;
     directories = [
-      "/var"
+      "/var/lib"
+      "/var/log"
+      "/var/db"
       "/etc/NetworkManager"
       "/etc/ssh"
       "/etc/secureboot"
