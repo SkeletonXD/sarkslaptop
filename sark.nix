@@ -4,7 +4,7 @@
     isNormalUser = true;
     shell = pkgs.fish;
     hashedPasswordFile = "/nix/persistent/secrets/sark";
-    openssh.authorizedKeys = [
+    openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEu8GARqYQ9NiCuWrA8ObCnGLhVpiMj44t0+7AtBDlTe phone"
     ];
     extraGroups = [
