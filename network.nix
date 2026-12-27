@@ -1,6 +1,7 @@
-{pkgs, ...}:
+{lib, pkgs, ...}:
 
 {
+  systemd.services.wg-quick-zhurman.wantedBy = lib.mkForce [];
   systemd.services.NetworkManager-wait-online.enable = false;
 
   networking = {

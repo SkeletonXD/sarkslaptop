@@ -1,18 +1,17 @@
-{pkgs, inputs, ...}:
+{lib, pkgs, inputs, ...}:
 
 {
+  systemd.services.murmur.wantedBy = lib.mkForce [];
+  systemd.services.flatpak-managed-install.wantedBy = lib.mkForce [];
+  systemd.timers.flatpak-managed-install = {
+    wantedBy = [ "timers.target" ];
+    timerConfig.OnBootSec = "5min";
+  };
 
   services = {
     
     murmur = { enable = true; openFirewall = true; };
 
-
-    taskchampion-sync-server = { enable = true;
-      host = "0.0.0.0"; port = 10222; openFirewall = true;
-      allowClientIds = ["cac09809-88c0-4f5b-9c7f-d59699ff3fa5"];
-    };
-    
-    
     flatpak = {
       enable = true;
       uninstallUnmanaged = true;

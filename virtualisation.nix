@@ -1,6 +1,12 @@
-{pkgs, ...}:
+{lib, pkgs, ...}:
 
 {
+  systemd.services = {
+    waydroid-container.wantedBy = lib.mkForce [];
+    libvirtd.wantedBy = lib.mkForce [];
+    libvirt-guests.wantedBy = lib.mkForce [ "libvirtd.service" ];
+  };
+
   virtualisation = {
     
     waydroid.enable = true;
