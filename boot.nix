@@ -20,7 +20,7 @@
     };
     
     plymouth = {
-      enable = true;
+      enable = false;
       theme = "mac-style";
       themePackages = [
         (pkgs.mac-style-plymouth.overrideAttrs (old: {
@@ -35,7 +35,7 @@
 
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-intel" "ntsync" ];
-    kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" "quiet" ]; 
+    kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" ]; 
 
     initrd = {
       availableKernelModules = [ "xhci_pci" "nvme" "uas" "sd_mod" ];      
