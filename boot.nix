@@ -34,7 +34,7 @@
     };
 
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelModules = [ "kvm-intel" "ntsync" "xe" ];
+    kernelModules = [ "kvm-intel" "ntsync" ];
     kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" ]; 
 
     initrd = {
