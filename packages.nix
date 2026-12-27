@@ -44,7 +44,7 @@
   
   programs = {
     nix-ld.enable = true;
-    fish = { enable = true; interactiveShellInit = ''set -g fish_greeting ""''; };
+    fish = { enable = true; interactiveShellInit = ''set -g fish_greeting ""''; useBabelfish = true; };
     throne = { enable = true; tunMode = { setuid = true; enable = true; }; };
     localsend = {enable = true;openFirewall = true;};
     firejail.enable = true;
