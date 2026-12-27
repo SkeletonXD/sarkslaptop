@@ -22,7 +22,15 @@
     plymouth = {
       enable = true;
       theme = "mac-style";
-      themePackages = [ pkgs.mac-style-plymouth ];
+      themePackages = [
+        (pkgs.mac-style-plymouth.overrideAttrs (old: {
+          postFixup = (old.postFixup or "") + ''
+            # Skip the final animation only when handing off to GDM.
+            sed -i "/^\\[boot-up\\]$/,/^$/s/^UseEndAnimation=true$/UseEndAnimation=false/" \
+              "$out/share/plymouth/themes/mac-style/mac-style.plymouth"
+          '';
+        }))
+      ];
     };
 
     kernelPackages = pkgs.linuxPackages_latest;
