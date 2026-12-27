@@ -34,12 +34,11 @@
     };
 
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelModules = [ "kvm-intel" "ntsync" ];
+    kernelModules = [ "kvm-intel" "ntsync" "xe" ];
     kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" ]; 
 
     initrd = {
-      availableKernelModules = [ "xhci_pci" "nvme" "uas" "sd_mod" ];      
-      kernelModules = [ "xe" ];
+      availableKernelModules = [ "xhci_pci" "nvme" "uas" "sd_mod" ];
     };
     
   };
