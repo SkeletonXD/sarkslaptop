@@ -1,4 +1,4 @@
-{pkgs, ...}:
+{pkgs, lib, ...}:
 
 {
   boot = {
@@ -68,6 +68,20 @@
         ""
       ]
     );
+  }
+
+  {
+    name = "meteorlake-optimizations";
+    patch = null;
+
+    structuredExtraConfig = with lib.kernel; {
+      # Оптимизация под локальный процессор
+      X86_NATIVE_CPU = lib.mkForce yes;
+
+      # Быстрая распаковка модулей
+      MODULE_COMPRESS_XZ = lib.mkForce no;
+      MODULE_COMPRESS_ZSTD = lib.mkForce yes;
+    };
   }
 ];
   
