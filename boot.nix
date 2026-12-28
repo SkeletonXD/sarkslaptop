@@ -42,5 +42,33 @@
     };
     
   };
+
+  boot.kernelPatches = [
+  {
+    name = "xe-guc-media-wc";
+    patch = builtins.toFile "xe-guc-media-wc.patch" (
+      builtins.concatStringsSep "\n" [
+        "--- a/drivers/gpu/drm/xe/xe_bo.c"
+        "+++ b/drivers/gpu/drm/xe/xe_bo.c"
+        "@@ -535,3 +535,4 @@"
+        " \t\txe_assert(xe, bo->cpu_caching == 0);"
+        "-\t\tcaching = ttm_uncached;"
+        "+\t\tcaching = (bo->flags & XE_BO_FLAG_FORCE_WC) ?"
+        "+\t\t\tttm_write_combined : ttm_uncached;"
+        " \t}"
+        "--- a/drivers/gpu/drm/xe/xe_guc.c"
+        "+++ b/drivers/gpu/drm/xe/xe_guc.c"
+        "@@ -1482,4 +1482,5 @@"
+        " u32 xe_guc_bo_wa_flags(struct xe_gt *gt)"
+        " {"
+        "-\treturn XE_GT_WA(gt, 22016122933) ? XE_BO_FLAG_NEEDS_UC : 0;"
+        "+\treturn XE_GT_WA(gt, 22016122933) ?"
+        "+\t\t(XE_BO_FLAG_NEEDS_UC | XE_BO_FLAG_FORCE_WC) : 0;"
+        " }"
+        ""
+      ]
+    );
+  }
+];
   
 }
