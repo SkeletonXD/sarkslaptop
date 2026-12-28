@@ -42,7 +42,7 @@
     };
     
   };
-
+  boot.initrd.allowMissingModules = true;
   boot.kernelPatches = [
   {
     name = "xe-guc-media-wc";
